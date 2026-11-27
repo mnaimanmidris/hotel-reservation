@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { usePathname } from "next/navigation";
 import { switchHotel } from "./switch-hotel";
 
 type Props = {
@@ -10,6 +11,12 @@ type Props = {
 
 export function HotelSwitcher({ hotels, activeId }: Props) {
   const [pending, startTransition] = useTransition();
+  const pathname = usePathname();
+
+  // The room pages list every hotel, so they need no selector
+  if (pathname.startsWith("/manage/rooms")) {
+    return null;
+  }
 
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">

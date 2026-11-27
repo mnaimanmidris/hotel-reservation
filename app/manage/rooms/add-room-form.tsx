@@ -12,7 +12,7 @@ const selectClass = "h-9 rounded-md border bg-transparent px-2 text-sm";
 const fileClass =
   "block w-full text-sm file:mr-3 file:rounded-md file:border file:bg-transparent file:px-3 file:py-1";
 
-export function AddRoomForm() {
+export function AddRoomForm({ hotelId }: { hotelId: string }) {
   const router = useRouter();
   const photosRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState(false);
@@ -62,6 +62,7 @@ export function AddRoomForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex max-w-xl flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+      <input type="hidden" name="hotel_id" value={hotelId} />
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="room_name">Room name</Label>

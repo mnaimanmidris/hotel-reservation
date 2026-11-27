@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { getActiveHotel } from "@/lib/manager";
+import { getActiveHotel, getManagedHotels } from "@/lib/manager";
 
 type RoomFormState = { error?: string; success?: boolean; roomId?: string } | null;
 
@@ -79,7 +79,12 @@ export async function addRoom(
     return { error: "Please log in again." };
   }
 
-  const hotel = await getActiveHotel(supabase, userId);
+  // The hotel comes from the Add room link, and must be one this account manages
+  const requestedHotelId = String(formData.get("hotel_id") ?? "");
+  const managed = await getManagedHotels(supabase, userId);
+  const hotel =
+    managed.find((h) => h.hotel_id === requestedHotelId) ??
+    (await getActiveHotel(supabase, userId));
   if (!hotel) {
     return { error: "No hotel is linked to your account." };
   }

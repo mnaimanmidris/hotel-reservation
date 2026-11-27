@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { buttonVariants } from "@/components/ui/button";
 import { coverImagePath, roomImageUrl } from "@/lib/room-image-url";
 import { DeleteRoomButton } from "./delete-room-button";
-import { getActiveHotel, getManagedHotels } from "@/lib/manager";
+import { getManagedHotels } from "@/lib/manager";
 
 export const metadata = { title: "Room listings" };
 
@@ -48,9 +48,8 @@ async function ManageRooms() {
   }
 
   const hotels = await getManagedHotels(supabase, userId);
-  const active = await getActiveHotel(supabase, userId);
 
-  if (!active) {
+  if (hotels.length === 0) {
     return (
       <p>
         No hotel is linked to your account yet. Please contact the system
@@ -84,16 +83,21 @@ async function ManageRooms() {
           room
           {rooms.length === 1 ? "" : "s"}
         </p>
-        <Link href="/manage/rooms/new" className={buttonVariants()}>
-          Add room to {active.hotel_name}
-        </Link>
       </div>
 
       {hotels.map((hotel) => {
         const hotelRooms = rooms.filter((r) => r.hotel_id === hotel.hotel_id);
         return (
           <section key={hotel.hotel_id} className="flex flex-col gap-3">
-            <h2 className="text-lg font-medium">{hotel.hotel_name}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-medium">{hotel.hotel_name}</h2>
+          <Link
+            href={`/manage/rooms/new?hotel=${hotel.hotel_id}`}
+            className={buttonVariants({ size: "sm" })}
+          >
+            Add room
+          </Link>
+        </div>
             {hotelRooms.length === 0 ? (
               <p className="text-sm text-muted-foreground">No rooms yet.</p>
             ) : (
