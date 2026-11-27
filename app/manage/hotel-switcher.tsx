@@ -12,7 +12,7 @@ export function HotelSwitcher({ hotels, activeId }: Props) {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+    <div className="flex flex-wrap items-center gap-2 text-sm">
       <label htmlFor="active-hotel" className="text-muted-foreground">
         Managing hotel
       </label>

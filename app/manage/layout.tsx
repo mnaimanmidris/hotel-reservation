@@ -20,7 +20,11 @@ async function Switcher() {
     return null;
   }
 
-  return <HotelSwitcher hotels={hotels} activeId={active.hotel_id} />;
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-8 sm:pt-6">
+      <HotelSwitcher hotels={hotels} activeId={active.hotel_id} />
+    </div>
+  );
 }
 
 export default function ManageLayout({
