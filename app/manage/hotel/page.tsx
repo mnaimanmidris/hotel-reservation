@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { HotelForm } from "./hotel-form";
+import { getActiveHotel } from "@/lib/manager";
 
 export const metadata = { title: "Hotel info" };
 
@@ -25,11 +26,14 @@ async function HotelInfo() {
     notFound();
   }
 
-  const { data: hotel } = await supabase
-    .from("hotels")
-    .select("hotel_name, description, address, contact_email, contact_phone")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const active = await getActiveHotel(supabase, userId);
+  const { data: hotel } = active
+    ? await supabase
+        .from("hotels")
+        .select("hotel_name, description, address, contact_email, contact_phone")
+        .eq("hotel_id", active.hotel_id)
+        .maybeSingle()
+    : { data: null };
 
   if (!hotel) {
     return (

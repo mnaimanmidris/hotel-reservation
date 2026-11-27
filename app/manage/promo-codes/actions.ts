@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { logAudit } from "@/lib/audit";
+import { getActiveHotel } from "@/lib/manager";
 
 type PromoState = { error?: string } | null;
 
@@ -121,11 +122,7 @@ export async function savePromoCode(
       newValue: parsed.values,
     });
   } else {
-    const { data: hotel } = await supabase
-      .from("hotels")
-      .select("hotel_id")
-      .eq("user_id", userId)
-      .maybeSingle();
+    const hotel = await getActiveHotel(supabase, userId);
     if (!hotel) {
       return { error: "No hotel is linked to your account." };
     }

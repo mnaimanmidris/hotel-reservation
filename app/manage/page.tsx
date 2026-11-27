@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { formatDate } from "@/lib/format-date";
 import { RequestActions } from "./bookings/request-actions";
+import { getActiveHotel } from "@/lib/manager";
 
 type Cancellation = { approval_status: string; refund_status: string };
 
@@ -107,11 +108,7 @@ async function DashboardContent() {
     notFound();
   }
 
-  const { data: hotel } = await supabase
-    .from("hotels")
-    .select("hotel_id, hotel_name")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const hotel = await getActiveHotel(supabase, userId);
   if (!hotel) {
     return (
       <p>

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { getActiveHotel } from "@/lib/manager";
 
 type RoomFormState = { error?: string; success?: boolean; roomId?: string } | null;
 
@@ -78,11 +79,7 @@ export async function addRoom(
     return { error: "Please log in again." };
   }
 
-  const { data: hotel } = await supabase
-    .from("hotels")
-    .select("hotel_id")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const hotel = await getActiveHotel(supabase, userId);
   if (!hotel) {
     return { error: "No hotel is linked to your account." };
   }

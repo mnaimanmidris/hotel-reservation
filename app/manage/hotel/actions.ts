@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { PHONE_ERROR, normalizePhone } from "@/lib/phone";
+import { getActiveHotel } from "@/lib/manager";
 
 type HotelFormState = { error?: string; message?: string } | null;
 
@@ -36,6 +37,11 @@ export async function updateHotel(
     return { error: "Please log in again." };
   }
 
+  const active = await getActiveHotel(supabase, userId);
+  if (!active) {
+    return { error: "No hotel is linked to your account." };
+  }
+
   // Empty fields are stored as empty, not as blank text
   const { data, error } = await supabase
     .from("hotels")
@@ -45,6 +51,7 @@ export async function updateHotel(
       contact_email: contactEmail || null,
       contact_phone: contactPhone || null,
     })
+    .eq("hotel_id", active.hotel_id)
     .eq("user_id", userId)
     .select("hotel_id");
 

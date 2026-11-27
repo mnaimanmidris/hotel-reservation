@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { buttonVariants } from "@/components/ui/button";
 import { getPromoUses } from "@/lib/discounts";
 import { DeletePromoButton, TogglePromoButton } from "./promo-code-buttons";
+import { getActiveHotel } from "@/lib/manager";
 
 export const metadata = { title: "Promo codes" };
 
@@ -55,11 +56,7 @@ async function ManagePromoCodes() {
     notFound();
   }
 
-  const { data: hotel } = await supabase
-    .from("hotels")
-    .select("hotel_id, hotel_name")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const hotel = await getActiveHotel(supabase, userId);
   if (!hotel) {
     return <p>No hotel is linked to your account yet.</p>;
   }

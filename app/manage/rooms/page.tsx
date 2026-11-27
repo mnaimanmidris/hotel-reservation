@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { buttonVariants } from "@/components/ui/button";
 import { coverImagePath, roomImageUrl } from "@/lib/room-image-url";
 import { DeleteRoomButton } from "./delete-room-button";
+import { getActiveHotel } from "@/lib/manager";
 
 export const metadata = { title: "Room listings" };
 
@@ -44,11 +45,7 @@ async function ManageRooms() {
     notFound();
   }
 
-  const { data: hotel } = await supabase
-    .from("hotels")
-    .select("hotel_id, hotel_name")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const hotel = await getActiveHotel(supabase, userId);
 
   if (!hotel) {
     return (

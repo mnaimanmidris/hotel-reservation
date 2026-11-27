@@ -7,6 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { bookingTotal } from "@/lib/booking-total";
 import { RequestActions } from "./request-actions";
 import { HotelCancelButton } from "./hotel-cancel-button";
+import { getActiveHotel } from "@/lib/manager";
 
 type Cancellation = { approval_status: string; refund_status: string };
 
@@ -82,11 +83,7 @@ async function ManageBookings({
     notFound();
   }
 
-  const { data: hotel } = await supabase
-    .from("hotels")
-    .select("hotel_id, hotel_name")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const hotel = await getActiveHotel(supabase, userId);
   if (!hotel) {
     return (
       <p>
