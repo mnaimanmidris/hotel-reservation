@@ -56,7 +56,7 @@ export async function sendBookingConfirmation(
 
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { error: sendError } = await resend.emails.send({
-    from: "Hotel Reservation <onboarding@resend.dev>",
+    from: "Hotel Reservation <bookings@hotelreserve.me>",
     to: [booking.guest_email],
     subject: `${kind === "updated" ? "Booking updated" : "Booking confirmed"}: ${booking.rooms?.hotels?.hotel_name ?? "your stay"}`,
     html: `
