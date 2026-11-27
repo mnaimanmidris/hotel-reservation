@@ -8,6 +8,7 @@ import { getReportData, resolvePeriod } from "@/lib/reports";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { HotelSwitcherSlot } from "@/app/manage/hotel-switcher-slot";
 
 function money(value: number) {
   return value.toFixed(2);
@@ -132,6 +133,7 @@ export default function ReportsPage({
 }) {
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-8">
+      <HotelSwitcherSlot />
       <Link href="/manage" className="text-sm underline">
         Back to dashboard
       </Link>

@@ -21,23 +21,17 @@ async function Switcher() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-8 sm:pt-6">
+    <div className="mb-4">
       <HotelSwitcher hotels={hotels} activeId={active.hotel_id} />
     </div>
   );
 }
 
-export default function ManageLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+// Placed at the top of a management page, inside the page's own column
+export function HotelSwitcherSlot() {
   return (
-    <>
-      <Suspense fallback={null}>
-        <Switcher />
-      </Suspense>
-      {children}
-    </>
+    <Suspense fallback={null}>
+      <Switcher />
+    </Suspense>
   );
 }

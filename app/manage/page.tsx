@@ -7,6 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { formatDate } from "@/lib/format-date";
 import { RequestActions } from "./bookings/request-actions";
 import { getActiveHotel } from "@/lib/manager";
+import { HotelSwitcherSlot } from "@/app/manage/hotel-switcher-slot";
 
 type Cancellation = { approval_status: string; refund_status: string };
 
@@ -283,6 +284,7 @@ async function DashboardContent() {
 export default function ManageDashboardPage() {
   return (
     <main className="mx-auto w-full max-w-6xl p-4 sm:p-8">
+      <HotelSwitcherSlot />
       <h1 className="mb-6 text-2xl font-semibold">Dashboard</h1>
       <Suspense fallback={<p>Loading...</p>}>
         <DashboardContent />

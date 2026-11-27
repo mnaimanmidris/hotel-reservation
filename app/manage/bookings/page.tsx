@@ -8,6 +8,7 @@ import { bookingTotal } from "@/lib/booking-total";
 import { RequestActions } from "./request-actions";
 import { HotelCancelButton } from "./hotel-cancel-button";
 import { getActiveHotel } from "@/lib/manager";
+import { HotelSwitcherSlot } from "@/app/manage/hotel-switcher-slot";
 
 type Cancellation = { approval_status: string; refund_status: string };
 
@@ -265,6 +266,7 @@ export default function ManageBookingsPage({
 }) {
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-8">
+      <HotelSwitcherSlot />
       <Link href="/manage" className="text-sm underline">
         Back to dashboard
       </Link>

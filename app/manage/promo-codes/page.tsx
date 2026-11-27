@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getPromoUses } from "@/lib/discounts";
 import { DeletePromoButton, TogglePromoButton } from "./promo-code-buttons";
 import { getActiveHotel } from "@/lib/manager";
+import { HotelSwitcherSlot } from "@/app/manage/hotel-switcher-slot";
 
 export const metadata = { title: "Promo codes" };
 
@@ -137,6 +138,7 @@ async function ManagePromoCodes() {
 export default function ManagePromoCodesPage() {
   return (
     <main className="mx-auto w-full max-w-6xl p-4 sm:p-8">
+      <HotelSwitcherSlot />
       <h1 className="mb-6 text-2xl font-semibold">Promo codes</h1>
       <Suspense fallback={<p>Loading...</p>}>
         <ManagePromoCodes />

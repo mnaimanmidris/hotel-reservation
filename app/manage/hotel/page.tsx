@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { HotelForm } from "./hotel-form";
 import { getActiveHotel } from "@/lib/manager";
+import { HotelSwitcherSlot } from "@/app/manage/hotel-switcher-slot";
 
 export const metadata = { title: "Hotel info" };
 
@@ -50,6 +51,7 @@ async function HotelInfo() {
 export default function HotelInfoPage() {
   return (
     <main className="mx-auto w-full max-w-5xl p-4 sm:p-8">
+      <HotelSwitcherSlot />
       <h1 className="mb-6 text-2xl font-semibold">Hotel info</h1>
       <Suspense fallback={<p>Loading...</p>}>
         <HotelInfo />
